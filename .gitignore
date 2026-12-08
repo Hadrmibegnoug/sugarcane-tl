@@ -1,0 +1,8 @@
+data/
+__pycache__/
+*.pth
+*.pt
+.ipynb_checkpoints/
+sugacranetlEnv/
+results/runs/*/*.pth
+results/runs/*/*.npy
