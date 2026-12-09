@@ -1,0 +1,98 @@
+{
+  "accuracy": 0.9894,
+  "precision": 0.9892,
+  "recall": 0.9894,
+  "f1": 0.9893,
+  "auc": 0.9996,
+  "inference_ms_per_img": 8.3,
+  "confusion_matrix": [
+    [
+      77,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      68,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      78,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      77,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      75
+    ]
+  ],
+  "per_class": {
+    "Healthy": {
+      "precision": 0.9747,
+      "recall": 0.9747,
+      "f1-score": 0.9747,
+      "support": 79.0
+    },
+    "Mosaic": {
+      "precision": 0.9714,
+      "recall": 0.9855,
+      "f1-score": 0.9784,
+      "support": 69.0
+    },
+    "RedRot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 78.0
+    },
+    "Rust": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 77.0
+    },
+    "Yellow": {
+      "precision": 1.0,
+      "recall": 0.9868,
+      "f1-score": 0.9934,
+      "support": 76.0
+    }
+  },
+  "model": "efficientnetv2",
+  "strategy": "full",
+  "params_total_M": 20.18,
+  "params_trainable_M": 20.18,
+  "train_time_min": 42.3,
+  "epochs_run": 30,
+  "device": "NVIDIA T600 Laptop GPU",
+  "config": {
+    "model": "efficientnetv2",
+    "strategy": "full",
+    "splits": "results/splits",
+    "out": "results/runs",
+    "img_size": 224,
+    "batch_size": 16,
+    "epochs": 30,
+    "patience": 7,
+    "lr_head": 0.001,
+    "lr_backbone": 0.0001,
+    "workers": 4,
+    "no_pretrained": false
+  }
+}

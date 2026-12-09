@@ -1,0 +1,98 @@
+{
+  "accuracy": 0.9894,
+  "precision": 0.9897,
+  "recall": 0.9893,
+  "f1": 0.9895,
+  "auc": 0.9999,
+  "inference_ms_per_img": 15.12,
+  "confusion_matrix": [
+    [
+      78,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      68,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      78,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      76,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      75
+    ]
+  ],
+  "per_class": {
+    "Healthy": {
+      "precision": 0.9873,
+      "recall": 0.9873,
+      "f1-score": 0.9873,
+      "support": 79.0
+    },
+    "Mosaic": {
+      "precision": 1.0,
+      "recall": 0.9855,
+      "f1-score": 0.9927,
+      "support": 69.0
+    },
+    "RedRot": {
+      "precision": 0.9873,
+      "recall": 1.0,
+      "f1-score": 0.9936,
+      "support": 78.0
+    },
+    "Rust": {
+      "precision": 1.0,
+      "recall": 0.987,
+      "f1-score": 0.9935,
+      "support": 77.0
+    },
+    "Yellow": {
+      "precision": 0.974,
+      "recall": 0.9868,
+      "f1-score": 0.9804,
+      "support": 76.0
+    }
+  },
+  "model": "convnextv2",
+  "strategy": "full",
+  "params_total_M": 27.87,
+  "params_trainable_M": 27.87,
+  "train_time_min": 63.42,
+  "epochs_run": 18,
+  "device": "NVIDIA T600 Laptop GPU",
+  "config": {
+    "model": "convnextv2",
+    "strategy": "full",
+    "splits": "results/splits",
+    "out": "results/runs",
+    "img_size": 224,
+    "batch_size": 16,
+    "epochs": 30,
+    "patience": 7,
+    "lr_head": 0.001,
+    "lr_backbone": 0.0001,
+    "workers": 4,
+    "no_pretrained": false
+  }
+}

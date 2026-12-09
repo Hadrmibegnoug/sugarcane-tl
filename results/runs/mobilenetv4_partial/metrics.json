@@ -1,0 +1,100 @@
+{
+  "accuracy": 0.8575,
+  "precision": 0.857,
+  "recall": 0.8569,
+  "f1": 0.8569,
+  "auc": 0.9823,
+  "inference_ms_per_img": 3.9,
+  "nonfinite_predictions": 0,
+  "confusion_matrix": [
+    [
+      69,
+      6,
+      2,
+      1,
+      1
+    ],
+    [
+      4,
+      57,
+      1,
+      3,
+      4
+    ],
+    [
+      0,
+      2,
+      65,
+      8,
+      3
+    ],
+    [
+      1,
+      1,
+      7,
+      66,
+      2
+    ],
+    [
+      4,
+      2,
+      2,
+      0,
+      68
+    ]
+  ],
+  "per_class": {
+    "Healthy": {
+      "precision": 0.8846,
+      "recall": 0.8734,
+      "f1-score": 0.879,
+      "support": 79.0
+    },
+    "Mosaic": {
+      "precision": 0.8382,
+      "recall": 0.8261,
+      "f1-score": 0.8321,
+      "support": 69.0
+    },
+    "RedRot": {
+      "precision": 0.8442,
+      "recall": 0.8333,
+      "f1-score": 0.8387,
+      "support": 78.0
+    },
+    "Rust": {
+      "precision": 0.8462,
+      "recall": 0.8571,
+      "f1-score": 0.8516,
+      "support": 77.0
+    },
+    "Yellow": {
+      "precision": 0.8718,
+      "recall": 0.8947,
+      "f1-score": 0.8831,
+      "support": 76.0
+    }
+  },
+  "model": "mobilenetv4",
+  "strategy": "partial",
+  "params_total_M": 8.44,
+  "params_trainable_M": 1.49,
+  "train_time_min": 4.06,
+  "epochs_run": 30,
+  "device": "NVIDIA T600 Laptop GPU",
+  "config": {
+    "model": "mobilenetv4",
+    "strategy": "partial",
+    "splits": "results/splits",
+    "out": "results/runs",
+    "img_size": 224,
+    "batch_size": 16,
+    "epochs": 30,
+    "patience": 7,
+    "lr_head": 0.001,
+    "lr_backbone": 0.0001,
+    "workers": 4,
+    "precision": "fp32",
+    "no_pretrained": false
+  }
+}

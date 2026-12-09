@@ -1,0 +1,100 @@
+{
+  "accuracy": 0.9894,
+  "precision": 0.9899,
+  "recall": 0.989,
+  "f1": 0.9893,
+  "auc": 0.9998,
+  "inference_ms_per_img": 12.27,
+  "nonfinite_predictions": 0,
+  "confusion_matrix": [
+    [
+      79,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      67,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      78,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      75,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      76
+    ]
+  ],
+  "per_class": {
+    "Healthy": {
+      "precision": 0.9753,
+      "recall": 1.0,
+      "f1-score": 0.9875,
+      "support": 79.0
+    },
+    "Mosaic": {
+      "precision": 1.0,
+      "recall": 0.971,
+      "f1-score": 0.9853,
+      "support": 69.0
+    },
+    "RedRot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 78.0
+    },
+    "Rust": {
+      "precision": 1.0,
+      "recall": 0.974,
+      "f1-score": 0.9868,
+      "support": 77.0
+    },
+    "Yellow": {
+      "precision": 0.9744,
+      "recall": 1.0,
+      "f1-score": 0.987,
+      "support": 76.0
+    }
+  },
+  "model": "senet",
+  "strategy": "full",
+  "params_total_M": 26.05,
+  "params_trainable_M": 26.05,
+  "train_time_min": 27.04,
+  "epochs_run": 30,
+  "device": "NVIDIA T600 Laptop GPU",
+  "config": {
+    "model": "senet",
+    "strategy": "full",
+    "splits": "results/splits",
+    "out": "results/runs",
+    "img_size": 224,
+    "batch_size": 16,
+    "epochs": 30,
+    "patience": 7,
+    "lr_head": 0.001,
+    "lr_backbone": 0.0001,
+    "workers": 4,
+    "precision": "fp32",
+    "no_pretrained": false
+  }
+}
