@@ -43,6 +43,11 @@ python src/gradcam.py     # results/gradcam/gradcam_grid.png
 
 On Kaggle (free GPU): open `sugarcane_tl_kaggle.ipynb`, enable GPU + Internet, add the dataset, and *Save & Run All*.
 
+5. Stratified 5-fold cross-validation of the best configuration (test set kept aside):
+```bash
+python src/cross_validate.py --model senet --strategy full --batch_size 16 --precision fp32
+```
+
 ## Project structure
 ```
 data/        dataset (not versioned)
