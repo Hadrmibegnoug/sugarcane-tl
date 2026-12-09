@@ -83,6 +83,10 @@ def plot_roc(y_true, probs, classes, path):
 
 def evaluate_and_save(model, loader, device, classes, out_dir, history):
     probs, y_true, ms_per_img = predict(model, loader, device)
+    n_bad = int((~np.isfinite(probs)).any(axis=1).sum())
+    if n_bad:
+        print(f"  WARNING: {n_bad} test image(s) with NaN/inf predictions")
+        probs = np.nan_to_num(probs, nan=1.0 / len(classes), posinf=1.0, neginf=0.0)
     y_pred = probs.argmax(1)
     p, r, f1, _ = precision_recall_fscore_support(y_true, y_pred, average="macro",
                                                   zero_division=0)
@@ -100,6 +104,7 @@ def evaluate_and_save(model, loader, device, classes, out_dir, history):
         "f1": round(f1, 4),
         "auc": round(roc_auc_score(y_true, probs, multi_class="ovr", average="macro"), 4),
         "inference_ms_per_img": round(ms_per_img, 2),
+        "nonfinite_predictions": n_bad,
         "confusion_matrix": cm.tolist(),
         "per_class": {c: {k: round(v, 4) for k, v in report[c].items()} for c in classes},
     }

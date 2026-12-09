@@ -28,6 +28,7 @@ from evaluate import evaluate_and_save
 from models import apply_strategy, build_model, count_params
 
 CLASSES = ["Healthy", "Mosaic", "RedRot", "Rust", "Yellow"]
+USE_AMP = True  # mixed precision (float16); set by --precision
 
 
 def set_seed(seed=42):
@@ -47,11 +48,18 @@ def run_epoch(model, loader, criterion, device, optimizer=None, scaler=None,
         # BatchNorm statistics are not modified; only the head is in train mode.
         model.eval()
         model.get_classifier().train()
+    if train and isinstance(getattr(model, "norm_head", None),
+                            nn.modules.batchnorm._BatchNorm):
+        # MobileNetV4: this BatchNorm is applied to globally pooled 1x1 features.
+        # With batch size 16 its batch statistics are too noisy and its running
+        # variance collapses, which makes validation logits explode. It is kept
+        # in inference mode (ImageNet statistics); its weights are still trained.
+        model.norm_head.eval()
     total_loss, correct, n, n_loss, skipped = 0.0, 0, 0, 0, 0
     with torch.set_grad_enabled(train):
         for x, y in tqdm(loader, leave=False, desc="train" if train else "val"):
             x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)
-            with torch.autocast(device_type=device.type, enabled=device.type == "cuda"):
+            with torch.autocast(device_type=device.type, enabled=device.type == "cuda" and USE_AMP):
                 out = model(x)
                 loss = criterion(out.float(), y)
             if not torch.isfinite(loss):
@@ -88,8 +96,12 @@ def main():
     ap.add_argument("--lr_head", type=float, default=1e-3)
     ap.add_argument("--lr_backbone", type=float, default=1e-4)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--precision", default="amp", choices=["amp", "fp32"],
+                    help="amp = mixed precision float16, fp32 = full precision")
     ap.add_argument("--no_pretrained", action="store_true", help="for quick tests only")
     args = ap.parse_args()
+    global USE_AMP
+    USE_AMP = args.precision == "amp"
 
     set_seed(42)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -97,7 +109,7 @@ def main():
     run_name = f"{args.model}_{strategy}"
     out_dir = os.path.join(args.out, run_name)
     os.makedirs(out_dir, exist_ok=True)
-    print(f"Run: {run_name} | device: {device}")
+    print(f"Run: {run_name} | device: {device} | precision: {args.precision}")
 
     # ---- model + strategy ----
     model, mean, std = build_model(args.model, len(CLASSES), not args.no_pretrained)
@@ -116,7 +128,7 @@ def main():
     optimizer = torch.optim.AdamW(groups, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs)
     criterion = nn.CrossEntropyLoss(label_smoothing=0.1)
-    scaler = torch.amp.GradScaler(enabled=device.type == "cuda")
+    scaler = torch.amp.GradScaler(enabled=device.type == "cuda" and USE_AMP)
 
     # ---- training loop with early stopping on validation loss ----
     history, best_val, bad_epochs = [], float("inf"), 0
